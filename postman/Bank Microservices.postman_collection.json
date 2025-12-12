@@ -1,0 +1,970 @@
+{
+	"info": {
+		"_postman_id": "2ee16b78-94ed-4ed7-93ca-5eb916615ef7",
+		"name": "Bank Microservices",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "46305653",
+		"_collection_link": "https://mayankmishra-3813316.postman.co/workspace/Mayank-Mishra's-Workspace~5e845fd4-3cfa-432c-86f2-b487449ca359/collection/46305653-2ee16b78-94ed-4ed7-93ca-5eb916615ef7?action=share&source=collection_link&creator=46305653"
+	},
+	"item": [
+		{
+			"name": "accounts",
+			"item": [
+				{
+					"name": "createAccount",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"shashank Mishra\",\r\n  \"email\": \"shashank@gmail.com\",\r\n  \"mobileNumber\": \"9167354378\",\r\n  \"address\": \"abc,xyz street\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8081/api/account/create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"account",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "fetchAccountDetails",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/account/fetch?mobileNumber=9876543210",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"account",
+								"fetch"
+							],
+							"query": [
+								{
+									"key": "mobileNumber",
+									"value": "9876543210"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "updateAccountDetails",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Mayank Mishra\",\r\n  \"email\": \"mayank_updated@gmail.com\",\r\n  \"mobileNumber\": \"9876543210\",\r\n  \"address\": \"abc,xyz street\",\r\n  \"accountDto\": {\r\n    \"accountNumber\": 1491037908,\r\n    \"accountType\": \"SAVINGS\",\r\n    \"balance\": 15000\r\n  }\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8081/api/account/update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"account",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "deleteAccount",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/account/delete?mobileNumber=9876543210",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"account",
+								"delete"
+							],
+							"query": [
+								{
+									"key": "mobileNumber",
+									"value": "9876543210"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getVersion",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/account/build-info",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"account",
+								"build-info"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getContactDetails",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/account/contact-info",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"account",
+								"contact-info"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getCustomerAccountsDetails",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/account/fetch/mobile?mobileNumber=9876543210",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"account",
+								"fetch",
+								"mobile"
+							],
+							"query": [
+								{
+									"key": "mobileNumber",
+									"value": "9876543210"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getCustomerAllDetails",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/customer/fetchCustomerDetails?mobileNumber=9876543210",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"customer",
+								"fetchCustomerDetails"
+							],
+							"query": [
+								{
+									"key": "mobileNumber",
+									"value": "9876543210"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "cards",
+			"item": [
+				{
+					"name": "createCard",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8082/api/card/create?mobileNumber=9876543210",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"card",
+								"create"
+							],
+							"query": [
+								{
+									"key": "mobileNumber",
+									"value": "9876543210"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getCardDetails",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/card/fetch?cardNumber=13147413409300545",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"card",
+								"fetch"
+							],
+							"query": [
+								{
+									"key": "cardNumber",
+									"value": "13147413409300545"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getAllCardsByMobileNumber",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/card/fetch/mobile?mobileNumber=9876543210",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"card",
+								"fetch",
+								"mobile"
+							],
+							"query": [
+								{
+									"key": "mobileNumber",
+									"value": "9876543210"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "changePin",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"cardNumber\":55172236824999296,\r\n    \"oldPin\":4968,\r\n    \"newPin\":4535\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8082/api/card/changePin",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"card",
+								"changePin"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "changeLimit",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"cardNumber\":13147413409300545,\r\n    \"newlimit\":120000\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8082/api/card/changeLimit",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"card",
+								"changeLimit"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "disableCard",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"cardNumber\":13147413409300545,\r\n    \"isEnabled\":false\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8082/api/card/disable",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"card",
+								"disable"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "deleteCard",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/card/delete?cardNumber=55172236824999296",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"card",
+								"delete"
+							],
+							"query": [
+								{
+									"key": "cardNumber",
+									"value": "55172236824999296"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getVersion",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/card/build-info",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"card",
+								"build-info"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getContactDetails",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/card/contact-info",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"card",
+								"contact-info"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "generateStatement",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/card/generateStatement?cardNumber=19505907058437650&month=11&year=2025",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"card",
+								"generateStatement"
+							],
+							"query": [
+								{
+									"key": "cardNumber",
+									"value": "19505907058437650"
+								},
+								{
+									"key": "month",
+									"value": "11"
+								},
+								{
+									"key": "year",
+									"value": "2025"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "payBillForStatement",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n     \"statementId\":1,\r\n     \"accountNumber\":1353249966\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8082/api/card/payBill",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"card",
+								"payBill"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getAllStatement",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/card/getAllStatement/19505907058437650",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"card",
+								"getAllStatement",
+								"19505907058437650"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "viewStatementByMonth",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/card/statementByMonth?cardNumber=19505907058437650&month=11&year=2025",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"card",
+								"statementByMonth"
+							],
+							"query": [
+								{
+									"key": "cardNumber",
+									"value": "19505907058437650"
+								},
+								{
+									"key": "month",
+									"value": "11"
+								},
+								{
+									"key": "year",
+									"value": "2025"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "loans",
+			"item": [
+				{
+					"name": "createLoan",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"mobileNumber\": \"9876543210\",\r\n  \"loanType\": \"Home Loan\",\r\n  \"totalLoan\": 500000,\r\n  \"interestRate\": 7.5,\r\n  \"years\": 15\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8083/api/loans/create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"loans",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getLoanDetails",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8083/api/loans/fetch?loanNumber=100253661435",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"loans",
+								"fetch"
+							],
+							"query": [
+								{
+									"key": "loanNumber",
+									"value": "100253661435"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getAllLoansByMobileNumber",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8083/api/loans/fetch/mobile?mobileNumber=9876543210",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"loans",
+								"fetch",
+								"mobile"
+							],
+							"query": [
+								{
+									"key": "mobileNumber",
+									"value": "9876543210"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "closeLoan",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8083/api/loans/close?loanNumber=100253661435",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"loans",
+								"close"
+							],
+							"query": [
+								{
+									"key": "loanNumber",
+									"value": "100253661435"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "deleteLoan",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8083/api/loans/delete?loanNumber=100253661435",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"loans",
+								"delete"
+							],
+							"query": [
+								{
+									"key": "loanNumber",
+									"value": "100253661435"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getVersion",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8083/api/loans/build-info",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"loans",
+								"build-info"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getContactDetails",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8083/api/loans/contact-info",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"loans",
+								"contact-info"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "payment",
+			"item": [
+				{
+					"name": "bankTransfer",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"fromAccountNumber\":\"1353249966\",\r\n    \"toAccountNumber\":\"1482408572\",\r\n    \"amount\":5000\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8084/api/payment/transfer",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8084",
+							"path": [
+								"api",
+								"payment",
+								"transfer"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "cardPayment",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"cardNumber\": \"19505907058437650\",\r\n  \"accountNumber\": \"1353249966\",\r\n  \"merchantName\":\"ABC sales\",\r\n  \"amount\": 3000,\r\n  \"pin\": \"7556\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8084/api/payment/payByCard",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8084",
+							"path": [
+								"api",
+								"payment",
+								"payByCard"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "payMonthlyLoanEmi",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8084/api/payment/process-emi?day=6",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8084",
+							"path": [
+								"api",
+								"payment",
+								"process-emi"
+							],
+							"query": [
+								{
+									"key": "day",
+									"value": "6"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Keycloak",
+			"item": [
+				{
+					"name": "createAccountUsingAccessToken",
+					"request": {
+						"auth": {
+							"type": "oauth2",
+							"oauth2": [
+								{
+									"key": "clientSecret",
+									"value": "i7NnvgCQAi14YX78yZa0MnmlsDn4yqbu",
+									"type": "string"
+								},
+								{
+									"key": "accessTokenUrl",
+									"value": "http://localhost:7080/realms/master/protocol/openid-connect/token",
+									"type": "string"
+								},
+								{
+									"key": "addTokenTo",
+									"value": "header",
+									"type": "string"
+								},
+								{
+									"key": "clientId",
+									"value": "bank-callcentre-cc",
+									"type": "string"
+								},
+								{
+									"key": "tokenName",
+									"value": "clientcredentails_accesstoken",
+									"type": "string"
+								},
+								{
+									"key": "client_authentication",
+									"value": "body",
+									"type": "string"
+								},
+								{
+									"key": "scope",
+									"value": "openid email profile",
+									"type": "string"
+								},
+								{
+									"key": "grant_type",
+									"value": "client_credentials",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Sunil Mishra\",\r\n  \"email\": \"sunil@gmail.com\",\r\n  \"mobileNumber\": \"8736283294\",\r\n  \"address\": \"abc,xyz street\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8072/bank/accounts/api/account/create?",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8072",
+							"path": [
+								"bank",
+								"accounts",
+								"api",
+								"account",
+								"create"
+							],
+							"query": [
+								{
+									"key": "",
+									"value": null
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

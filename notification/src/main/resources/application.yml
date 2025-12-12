@@ -1,0 +1,83 @@
+server:
+  port: 8085
+
+spring:
+  application:
+   name: "notification"
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: abc@gmail.com
+    password: css mjd kds dsr
+    properties:
+     mail:
+       smtp:
+        auth: true
+        starttls:
+         enable: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  health:
+    readiness-state:
+      enabled: true
+    liveness-state:
+      enabled: true
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: always
+    shutdown:
+      access: unrestricted
+  info:
+    env:
+      enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+logging:
+  level:
+    com:
+      bank:
+        notification: DEBUG
+  pattern:
+    level: "%5p [${spring.application.name},%X{trace_id},%X{span_id}]"
+
+  cloud:
+    function:
+      definition: accountCreationEmail;cardStatementEmail;cardBillPaymentEmail;paymentByCardEmail;monthlyEmiPaymentEmail;amountDebitedEmail;amountCreditEmail
+    stream:
+      bindings:
+        accountCreationEmail-in-0:
+          destination: account-created
+          group: ${spring.application.name}
+        cardStatementEmail-in-0:
+          destination: card-statement-generated
+          group: ${spring.application.name}
+        cardBillPaymentEmail-in-0:
+          destination: card-bill-paid
+          group: ${spring.application.name}
+        paymentByCardEmail-in-0:
+          destination: payment-by-card
+          group: ${spring.application.name}
+        monthlyEmiPaymentEmail-in-0:
+          destination: monthly-emi-pay
+          group: ${spring.application.name}
+        amountDebitedEmail-in-0:
+          destination: amount-debited
+          group: ${spring.application.name}
+        amountCreditedEmail-in-0:
+          destination: amount-credited
+          group: ${spring.application.name}
+
+      kafka:
+        binder:
+          brokers: localhost:9092
+
+
+

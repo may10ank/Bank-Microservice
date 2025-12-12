@@ -1,0 +1,41 @@
+package com.bank.payment.dto;
+
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.PositiveOrZero;
+import lombok.Data;
+
+import java.time.LocalDate;
+
+@Data
+public class CardsDto {
+
+    @NotEmpty(message = "Mobile Number can not be a null or empty")
+    @Pattern(regexp="(^$|[0-9]{10})",message = "Mobile Number must be 10 digits")
+    private String mobileNumber;
+
+    @NotEmpty(message = "Card Number can not be a null or empty")
+    @Pattern(regexp="(^$|[0-9]{12})",message = "CardNumber must be 12 digits")
+    private String cardNumber;
+    @NotEmpty(message = "Please enter the name of customer")
+    private String customerName;
+    @NotEmpty(message = "please enter email")
+    private String email;
+
+    @NotEmpty(message = "CardType can not be a null or empty")
+    private String cardType;
+
+    @Positive(message = "Total card limit should be greater than zero")
+    private int totalLimit;
+
+    @PositiveOrZero(message = "Total amount used should be equal or greater than zero")
+    private double amountUsed;
+
+    @PositiveOrZero(message = "Total available amount should be equal or greater than zero")
+    private double availableAmount;
+
+    private boolean isEnabled;
+    private LocalDate expiryDate;
+
+}
