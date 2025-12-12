@@ -72,13 +72,13 @@ Containerized all microservices using Docker, enabling portable and isolated dep
 ![Get cart For User](screenshots/Bank_Transfer.png)
 
 ### Card Statement Generation
-![User Order](screenshots/card_statement_generation.png)
+![User Order](screenshots/Card_statement_generation.png)
 
 ### Fetch Loan Details
-![Order Payment](screenshots/fetch_loan_details.png)
+![Order Payment](screenshots/Fetch_loan_details.png)
 
 ### Payment Using Card
-![Place Order](screenshots/payment_using_card.png)
+![Place Order](screenshots/Payment_using_card.png)
 
 
 
