@@ -69,7 +69,7 @@ Containerized all microservices using Docker, enabling portable and isolated dep
 ![Add Product](screenshots/Get_All_Customer_Details.png)
 
 ### Bank Transfer
-![Get cart For User](screenshots/Bank_Transfer.png)
+![Get cart For User](screenshots/Bank_transfer.png)
 
 ### Card Statement Generation
 ![User Order](screenshots/Card_statement_generation.png)
